@@ -81,8 +81,9 @@ dd {
   border-top: 1px solid var(--linea);
 }
 .tabla tbody th:first-child[rowspan] {
-  min-width: 10rem;
+  min-width: 11.5rem;
   font-weight: 500;
+  text-wrap: balance;
 }
 .tabla tbody tr + tr > * {
   padding-top: 0;

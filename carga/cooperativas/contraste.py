@@ -121,16 +121,14 @@ def informe(resultado: Contraste, destacadas: dict[str, str]) -> str:
         "",
         f"Corte: {fecha}. Se comparan las {resultado.entidades} entidades y los "
         f"{resultado.segmentos} totales de segmento con los boletines financieros en Excel de la "
-        "SEPS.",
+        "SEPS. El boletín no incluye el crecimiento.",
         "",
         "| Indicador | Valores comparados | Coinciden | Diferencia máxima |",
         "| --- | ---: | ---: | ---: |",
     ]
     for indicador, (comparados, coinciden, maxima) in resultado.resultados.items():
-        unidad = " USD" if indicador in SALDOS else ""
-        lineas.append(
-            f"| {TITULOS[indicador]} | {comparados} | {coinciden} | {maxima:.1e}{unidad} |"
-        )
+        diferencia = f"{maxima:.1e}".replace(".", ",") + (" USD" if indicador in SALDOS else "")
+        lineas.append(f"| {TITULOS[indicador]} | {comparados} | {coinciden} | {diferencia} |")
     lineas += [
         "",
         "Un valor coincide si la diferencia es menor que 0,0000005 en las razones o que un centavo "

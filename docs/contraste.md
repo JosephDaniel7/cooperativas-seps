@@ -1,16 +1,16 @@
 # Contraste con el boletín oficial
 
-Corte: 30/11/2026. Se comparan las 205 entidades y los 4 totales de segmento con los boletines financieros en Excel de la SEPS.
+Corte: 30/11/2026. Se comparan las 205 entidades y los 4 totales de segmento con los boletines financieros en Excel de la SEPS. El boletín no incluye el crecimiento.
 
 | Indicador | Valores comparados | Coinciden | Diferencia máxima |
 | --- | ---: | ---: | ---: |
-| Morosidad | 209 | 209 | 5.6e-17 |
-| Cobertura | 209 | 209 | 4.4e-16 |
-| Liquidez | 209 | 209 | 1.1e-16 |
-| Patrimonio sobre activos (FK) | 209 | 209 | 8.3e-17 |
-| Activo | 209 | 209 | 7.2e-07 USD |
-| Depósitos | 209 | 209 | 9.5e-07 USD |
-| Patrimonio | 209 | 209 | 9.5e-07 USD |
+| Morosidad | 209 | 209 | 5,6e-17 |
+| Cobertura | 209 | 209 | 4,4e-16 |
+| Liquidez | 209 | 209 | 1,1e-16 |
+| Patrimonio sobre activos (FK) | 209 | 209 | 8,3e-17 |
+| Activo | 209 | 209 | 7,2e-07 USD |
+| Depósitos | 209 | 209 | 9,5e-07 USD |
+| Patrimonio | 209 | 209 | 9,5e-07 USD |
 
 Un valor coincide si la diferencia es menor que 0,0000005 en las razones o que un centavo en los saldos.
 
