@@ -23,7 +23,7 @@ Queda en <http://localhost:4200>.
 Necesitas Docker.
 
 ```bash
-docker compose run --rm carga
+docker compose run --rm --build carga
 ```
 
 En unos dos minutos arranca PostgreSQL, descarga los archivos de la SEPS (125 MB), valida y carga 11 millones de filas, compara los indicadores con el boletín oficial y escribe los archivos que lee la web. Si algo no coincide, se detiene y la web queda como estaba.

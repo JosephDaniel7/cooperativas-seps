@@ -15,7 +15,7 @@ services:
       timeout: 3s
       retries: 30
 
-  # docker compose run --rm carga
+  # docker compose run --rm --build carga
   carga:
     build:
       context: .

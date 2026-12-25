@@ -25,7 +25,7 @@ jobs:
       - name: Actualizar los datos de la web
         run: |
           mkdir -p datos
-          env UID="$(id -u)" GID="$(id -g)" docker compose run --rm carga
+          env UID="$(id -u)" GID="$(id -g)" docker compose run --rm --build carga
       - name: Guardar los cambios
         id: guardar
         run: |
