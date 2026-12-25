@@ -59,6 +59,9 @@ footer {
   color: var(--tenue);
   font-size: 0.9375rem;
 }
+footer p {
+  max-width: none;
+}
 footer p + p {
   margin-top: 0.35rem;
 }
