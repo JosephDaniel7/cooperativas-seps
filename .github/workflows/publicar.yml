@@ -1,0 +1,32 @@
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    uses: ./.github/workflows/pruebas.yml
+
+  publicar:
+    name: GitHub Pages
+    needs: pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v5

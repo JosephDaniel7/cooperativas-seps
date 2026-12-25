@@ -1,0 +1,65 @@
+name: Pruebas
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  carga:
+    name: Carga e indicadores
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+      - uses: astral-sh/setup-uv@v10
+      - name: Arrancar PostgreSQL
+        run: docker compose up --detach --wait base
+      - name: Revisar el código y probar
+        working-directory: carga
+        run: |
+          uv sync --locked
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run pytest
+
+  web:
+    name: Web
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # La última versión de la rama: puede incluir los datos que se acaban de actualizar.
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Probar en el navegador
+        run: |
+          npx playwright install --with-deps --only-shell chromium
+          npm run e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: informe-del-navegador
+          path: web/playwright-report
+          if-no-files-found: ignore
+      # Se publica exactamente lo que se ha probado.
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: web/dist/cooperativas-seps/browser
