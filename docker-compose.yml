@@ -1,0 +1,36 @@
+services:
+  base:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: cooperativas
+      POSTGRES_PASSWORD: cooperativas
+      POSTGRES_DB: cooperativas
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - saldos:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U cooperativas -d cooperativas
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # docker compose run --rm carga
+  carga:
+    build:
+      context: .
+      dockerfile: carga/Dockerfile
+    profiles: [carga]
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      DATABASE_URL: postgresql://cooperativas:cooperativas@base:5432/cooperativas
+    volumes:
+      - ./datos:/app/datos
+      - ./docs:/app/docs
+      - ./web/public/datos:/app/web/public/datos
+    depends_on:
+      base:
+        condition: service_healthy
+
+volumes:
+  saldos:

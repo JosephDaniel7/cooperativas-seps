@@ -1,0 +1,13 @@
+# Archivos de la SEPS: pesan mucho y se descargan solos
+/datos/
+
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+/web/dist/
+/web/.angular/
+/web/test-results/
+/web/playwright-report/
+.env
