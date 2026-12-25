@@ -1,0 +1,66 @@
+<label class="elegir">
+  Indicador
+  <select name="indicador" (change)="mostrar($event)">
+    @for (columna of columnas; track columna.id) {
+      <option [value]="columna.id" [selected]="columna.id === visible()">
+        {{ columna.nombre }}{{ columna.id === 'activo' ? ', en millones de dólares' : '' }}
+      </option>
+    }
+  </select>
+</label>
+
+<table>
+  <caption class="solo-lector">
+    {{
+      segmento().nombre
+    }}: activo en millones de dólares e indicadores en porcentaje
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col" [attr.aria-sort]="orden().campo === 'nombre' ? orden().sentido : null">
+        <button type="button" (click)="ordenar('nombre')">
+          Nombre
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+        </button>
+      </th>
+      @for (columna of columnas; track columna.id) {
+        <th
+          scope="col"
+          class="cifra"
+          [class.visible]="columna.id === visible()"
+          [attr.aria-sort]="orden().campo === columna.id ? orden().sentido : null"
+        >
+          <button type="button" (click)="ordenar(columna.id)">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+            {{ columna.nombre }}
+          </button>
+        </th>
+      }
+    </tr>
+    <tr class="media">
+      <th scope="row"><i class="raya"></i> {{ media().nombre }}</th>
+      @for (columna of columnas; track columna.id) {
+        <td class="cifra" [class.visible]="columna.id === visible()">
+          {{ media().valores[columna.id] }}
+        </td>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (fila of filas(); track fila.id) {
+      <tr>
+        <th scope="row">
+          <a [routerLink]="['/cooperativa', fila.id]" translate="no">{{ fila.nombre }}</a>
+        </th>
+        @for (columna of columnas; track columna.id) {
+          <td class="cifra" [class.visible]="columna.id === visible()">
+            {{ fila.valores[columna.id] }}
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>
+<p class="nota tenue">Activo en millones de dólares.</p>

@@ -1,0 +1,67 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.saltar {
+  position: absolute;
+  z-index: 20;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: var(--texto);
+  color: var(--fondo);
+  transform: translateY(-200%);
+}
+.saltar:focus {
+  transform: none;
+}
+
+header {
+  border-bottom: 1px solid var(--linea);
+}
+header .ancho {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  min-height: 4.25rem;
+}
+header a {
+  padding-block: 0.65rem;
+  color: var(--tenue);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+header a:hover,
+header a.actual {
+  color: var(--texto);
+}
+header .nombre {
+  margin-right: auto;
+  color: var(--texto);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.011em;
+}
+
+main {
+  flex: 1;
+  padding-bottom: var(--seccion);
+}
+main:focus {
+  outline: none;
+}
+
+footer {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--linea);
+  color: var(--tenue);
+  font-size: 0.9375rem;
+}
+footer p + p {
+  margin-top: 0.35rem;
+}
+footer p + .autor {
+  margin-top: 1.25rem;
+}

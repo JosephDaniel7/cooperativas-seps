@@ -1,0 +1,82 @@
+<div class="cima">
+  <a class="volver" routerLink="/">
+    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M19 12H5m6-6-6 6 6 6" />
+    </svg>
+    Todas las entidades
+  </a>
+  <app-buscador etiqueta="Buscar otra cooperativa" />
+</div>
+
+<h1 translate="no">{{ entidad().nombre }}</h1>
+<p class="entradilla">{{ segmento().nombre }} · {{ corte() }}</p>
+
+<dl class="balance">
+  @for (partida of balance(); track partida.nombre) {
+    <div>
+      <dt>{{ partida.nombre }}</dt>
+      <dd>{{ partida.saldo }}</dd>
+      <dd class="cambio">{{ partida.cambio }}</dd>
+    </div>
+  }
+</dl>
+
+<section aria-labelledby="t-indicadores">
+  <h2 id="t-indicadores">Frente a la media de su segmento</h2>
+  <p class="tenue guion">
+    La media reúne a las {{ segmento().entidades }} entidades del segmento.
+    @if (cambios()) {
+      Esta pasó {{ cambios() }}; se compara siempre con su segmento actual.
+    }
+    Recorre un gráfico para ver otros meses.
+  </p>
+
+  @for (indicador of indicadores(); track indicador.id; let i = $index) {
+    <section class="indicador" [attr.aria-labelledby]="'t-' + indicador.id">
+      <div>
+        <h3 [id]="'t-' + indicador.id">{{ indicador.nombre }}</h3>
+        <p class="tenue">{{ indicador.explicacion }}</p>
+        <dl>
+          <div>
+            <dt><i class="trazo"></i> Cooperativa</dt>
+            <dd>{{ lecturas()[i].propia }}</dd>
+          </div>
+          <div class="media">
+            <dt><i class="trazo"></i> {{ nombreDeMedia() }}</dt>
+            <dd>{{ lecturas()[i].media }}</dd>
+          </div>
+        </dl>
+        <p class="distancia">
+          {{ lecturas()[i].distancia }}<span class="solo-lector"> en {{ mes() }}</span>
+        </p>
+      </div>
+      <div>
+        <app-grafico
+          [nombre]="indicador.nombre"
+          [meses]="meses()"
+          [propia]="indicador.propia"
+          [media]="indicador.media"
+          [(mes)]="senalado"
+        />
+        <app-meses
+          [nombre]="indicador.nombre"
+          [segmento]="segmento().nombre"
+          [meses]="meses()"
+          [propia]="indicador.propia"
+          [media]="indicador.media"
+        />
+      </div>
+    </section>
+  }
+</section>
+
+<dl class="identidad">
+  <div>
+    <dt>Razón social</dt>
+    <dd translate="no">{{ entidad().razonSocial }}</dd>
+  </div>
+  <div>
+    <dt>RUC</dt>
+    <dd>{{ entidad().ruc }}</dd>
+  </div>
+</dl>

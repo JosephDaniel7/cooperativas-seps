@@ -1,0 +1,83 @@
+.portada {
+  padding-top: clamp(3rem, 7vw, 5.5rem);
+}
+h1 {
+  max-width: 23ch;
+}
+.portada .entradilla {
+  max-width: 54ch;
+}
+app-buscador {
+  max-width: 36rem;
+  margin-top: 2rem;
+}
+section + section {
+  margin-top: var(--seccion);
+}
+.clave {
+  max-width: none;
+  margin-top: 0.6rem;
+}
+.clave .punto {
+  margin-bottom: 0.1rem;
+}
+.clave .raya {
+  margin-inline: 0.2rem;
+}
+
+/* Tarjetas del mismo tamaño: una, dos o cuatro por fila, sin dejar huecos. */
+.tarjetas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+.tarjetas li {
+  display: grid;
+}
+@media (min-width: 38rem) {
+  .tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 74rem) {
+  .tarjetas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.segmentos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1.75rem 1rem;
+}
+.segmentos a {
+  flex: 0 1 auto;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  color: var(--tenue);
+  font-size: 0.9375rem;
+  text-align: center;
+  text-decoration: none;
+}
+.segmentos a:hover {
+  border-color: var(--borde);
+  color: var(--texto);
+}
+.segmentos a[aria-current] {
+  border-color: var(--texto);
+  color: var(--texto);
+}
+.segmentos span {
+  margin-left: 0.2rem;
+  color: var(--tenue);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 34rem) {
+  .segmentos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

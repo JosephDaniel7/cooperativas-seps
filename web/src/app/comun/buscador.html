@@ -1,0 +1,48 @@
+<label class="solo-lector" [for]="id">{{ etiqueta() }}</label>
+<svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+  <circle cx="11" cy="11" r="6.5" />
+  <path d="m16 16 4.5 4.5" />
+</svg>
+<input
+  #campo
+  type="search"
+  role="combobox"
+  aria-autocomplete="list"
+  autocomplete="off"
+  autocapitalize="off"
+  spellcheck="false"
+  enterkeyhint="go"
+  [id]="id"
+  [placeholder]="etiqueta()"
+  [attr.aria-expanded]="abierto()"
+  [attr.aria-controls]="id + '-lista'"
+  [attr.aria-activedescendant]="abierto() && opciones().length ? id + '-' + activa() : null"
+  (input)="escribir($event)"
+  (keydown)="teclear($event)"
+  (focus)="enfocado.set(true); cerrado.set(false)"
+  (blur)="enfocado.set(false)"
+/>
+<p class="solo-lector" role="status">{{ aviso() }}</p>
+
+<div class="panel" [hidden]="!abierto()" (pointerdown)="$event.preventDefault()">
+  <ul role="listbox" [id]="id + '-lista'" [attr.aria-label]="etiqueta()">
+    @for (opcion of opciones(); track opcion.id; let i = $index) {
+      <li
+        role="option"
+        [id]="id + '-' + i"
+        [attr.aria-selected]="i === activa()"
+        (pointermove)="activa.set(i)"
+        (click)="abrir(opcion)"
+      >
+        <span translate="no">{{ opcion.nombre }}</span>
+        <small>{{ opcion.segmento === 'M' ? 'Mutualista' : 'Segmento ' + opcion.segmento }}</small>
+      </li>
+    }
+  </ul>
+  @if (!opciones().length) {
+    <p class="vacio">
+      No hay ninguna entidad con ese nombre. Solo están las de los segmentos 1, 2 y 3 y las
+      mutualistas.
+    </p>
+  }
+</div>

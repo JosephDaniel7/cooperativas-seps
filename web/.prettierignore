@@ -1,0 +1,6 @@
+/.angular/
+/dist/
+/playwright-report/
+/public/datos/
+/test-results/
+/package-lock.json

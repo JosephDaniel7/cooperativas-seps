@@ -1,0 +1,222 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('fuentes/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --fondo: light-dark(#fafafa, #111315);
+  --superficie: light-dark(#fff, #16191b);
+  --texto: light-dark(#16191c, #eceeef);
+  --tenue: light-dark(#596067, #a0a7ad);
+  --linea: light-dark(#e1e4e6, #2a2e32);
+  --borde: light-dark(#868d94, #757d84);
+  /* Dos colores para todo: verde, la cooperativa; gris, la media de su segmento. */
+  --propia: light-dark(#0b6b4f, #62c7a1);
+  --media: #7d858c;
+
+  --margen: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  --radio: 8px;
+  --seccion: clamp(4rem, 8vw, 6.5rem);
+}
+
+/* La elección guardada manda sobre la del sistema. */
+:root[data-tema='claro'] {
+  color-scheme: light;
+}
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--borde) var(--fondo);
+}
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font:
+    400 1rem/1.625 'Inter',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-optical-sizing: auto;
+  text-wrap: pretty;
+}
+::selection {
+  background: var(--propia);
+  color: var(--fondo);
+}
+:focus-visible {
+  outline: 2px solid var(--propia);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul,
+figure {
+  margin: 0;
+}
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  letter-spacing: -0.026em;
+  line-height: 1.12;
+}
+h2 {
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+h3 {
+  font-size: 1.125rem;
+  letter-spacing: -0.011em;
+  line-height: 1.35;
+}
+p {
+  max-width: 64ch;
+}
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+a,
+button,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  font-weight: 400;
+  text-align: left;
+}
+svg {
+  display: block;
+}
+.icono {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ancho {
+  display: block;
+  width: 100%;
+  max-width: calc(75rem + 2 * var(--margen));
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+.entradilla {
+  margin-top: 1.125rem;
+  color: var(--tenue);
+  font-size: 1.125rem;
+}
+.tenue {
+  color: var(--tenue);
+}
+.cifra {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* El punto es la cooperativa; la raya, la media. También se ven en el modo de alto contraste. */
+.punto,
+.raya {
+  display: inline-block;
+  forced-color-adjust: none;
+  vertical-align: middle;
+}
+.punto {
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-radius: 50%;
+  background: var(--propia);
+}
+.raya {
+  width: 2px;
+  height: 1.125rem;
+  background: var(--media);
+}
+
+/* Título a la izquierda y contenido a la derecha */
+.bloque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 2rem;
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+}
+.bloque > h2 {
+  font-size: 1.375rem;
+  letter-spacing: -0.016em;
+  line-height: 1.3;
+}
+@media (min-width: 56rem) {
+  .bloque {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,48 @@
+<div class="eje" aria-hidden="true">
+  @for (marca of marcas(); track marca.texto) {
+    <span [style.top.%]="marca.altura">{{ marca.texto }}</span>
+  }
+</div>
+
+<div
+  class="lienzo"
+  (pointerdown)="apuntar($event)"
+  (pointermove)="apuntar($event)"
+  (pointerleave)="soltar($event)"
+>
+  @for (marca of marcas(); track marca.texto) {
+    <i class="guia" [class.cero]="marca.cero" [style.top.%]="marca.altura"></i>
+  }
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path class="linea-media" [attr.d]="lineas().media" />
+    <path class="linea-propia" [attr.d]="lineas().propia" />
+  </svg>
+
+  @let punto = senalado();
+  <i class="cursor" [style.left.%]="punto.x"></i>
+  @if (punto.media !== null) {
+    <i class="marca-media" [style.left.%]="punto.x" [style.top.%]="punto.media"></i>
+  }
+  @if (punto.propia !== null) {
+    <i class="marca-propia" [style.left.%]="punto.x" [style.top.%]="punto.propia"></i>
+  }
+  <span class="mes" aria-hidden="true" [style.left.%]="punto.x" [style.--x.%]="-punto.x">{{
+    punto.mes
+  }}</span>
+  <input
+    type="range"
+    name="mes"
+    min="0"
+    [max]="ultimo()"
+    [value]="mes()"
+    [attr.aria-label]="'Mes del gráfico de ' + nombre()"
+    [attr.aria-valuetext]="punto.lectura"
+    (input)="deslizar($event)"
+  />
+</div>
+
+<div class="anios" aria-hidden="true">
+  @for (uno of anios(); track uno.anio) {
+    <span [style.left.%]="uno.x">{{ uno.anio }}</span>
+  }
+</div>

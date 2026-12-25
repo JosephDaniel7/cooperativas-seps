@@ -1,0 +1,137 @@
+<h1>Método</h1>
+<p class="entradilla">De dónde salen las cifras, cómo se calculan y cómo se comprueban.</p>
+
+<section class="bloque" aria-labelledby="t-fuente">
+  <h2 id="t-fuente">Fuente</h2>
+  <div class="cuerpo">
+    <p>
+      Los
+      <a href="https://estadisticas.seps.gob.ec/index.php/estadisticas-sfps/"
+        >estados financieros mensuales</a
+      >
+      que publica la Superintendencia de Economía Popular y Solidaria (SEPS). Cada mes se descargan,
+      se validan y se cargan en una base PostgreSQL:
+      {{ numero(metodo().carga.filas) }} filas de {{ metodo().carga.desde }} a
+      {{ metodo().carga.hasta }}.
+    </p>
+    <p>
+      Están las entidades de los segmentos 1, 2 y 3 y las mutualistas que reportaron en el último
+      corte. Los segmentos 4 y 5 no están incluidos.
+    </p>
+  </div>
+</section>
+
+<section class="bloque" aria-labelledby="t-formulas">
+  <h2 id="t-formulas">Indicadores</h2>
+  <div class="cuerpo">
+    <p>
+      Las fórmulas son las de la
+      <a
+        href="https://estadisticas.seps.gob.ec/wp-content/uploads/2026/07/Fichas-Metodologicas-de-Indicadores-Financieros_V3.0.pdf"
+        >Ficha metodológica de indicadores financieros</a
+      >
+      de la SEPS, versión 3.0, de julio de 2026.
+    </p>
+    @for (formula of formulas(); track formula.nombre) {
+      <article>
+        <h3>{{ formula.nombre }}</h3>
+        <p class="formula">
+          <span>{{ formula.numerador }}</span>
+          <span class="solo-lector">dividido para</span>
+          <span>{{ formula.denominador }}</span>
+        </p>
+        @if (formula.nota) {
+          <p class="tenue">{{ formula.nota }}</p>
+        }
+        <p class="tenue">
+          @if (formula.enlace) {
+            <a [href]="formula.enlace">{{ formula.fuente }}</a>
+          } @else {
+            {{ formula.fuente }}
+          }
+        </p>
+        <details>
+          <summary>Cuentas contables</summary>
+          <dl>
+            @for (parte of formula.partes; track parte.nombre) {
+              <div>
+                <dt>{{ parte.nombre }}</dt>
+                <dd>{{ parte.cuentas }}</dd>
+              </div>
+            }
+          </dl>
+        </details>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="bloque" aria-labelledby="t-media">
+  <h2 id="t-media">Media del segmento</h2>
+  <div class="cuerpo">
+    <p>
+      Es el valor del segmento en conjunto: se suman los saldos de todas sus entidades y se aplica
+      la misma fórmula, como en el total del boletín oficial. Las entidades grandes pesan más.
+    </p>
+    <p>
+      La SEPS asigna el segmento por el tamaño del activo: más de 80 millones de dólares en el 1, de
+      20 a 80 en el 2 y de 5 a 20 en el 3. En estos datos los cambios ocurren una vez al año, en
+      junio, así que una entidad puede haber superado ya el tamaño de su segmento.
+    </p>
+  </div>
+</section>
+
+<section class="bloque" aria-labelledby="t-comprobacion">
+  <h2 id="t-comprobacion">Comprobación</h2>
+  <div class="cuerpo">
+    <p>
+      Antes de publicar, las cifras se comparan con el boletín oficial del mismo mes. En
+      {{ mes(contraste().corte) }} coinciden {{ numero(contraste().coinciden) }} de
+      {{ numero(contraste().comparados) }} valores: cuatro indicadores y tres saldos de
+      {{ contraste().entidades }} entidades y {{ contraste().segmentos }} segmentos. Si alguno no
+      coincide, la web no se actualiza.
+    </p>
+    <div class="tabla" role="region" tabindex="0" aria-label="Comparación con el boletín">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Entidad</th>
+            <th scope="col">Origen</th>
+            @for (columna of columnas; track columna.id) {
+              <th scope="col" class="cifra">{{ columna.nombre }}</th>
+            }
+          </tr>
+        </thead>
+        @for (entidad of comparadas(); track entidad.nombre) {
+          <tbody>
+            @for (origen of entidad.origenes; track origen.origen; let primera = $first) {
+              <tr>
+                @if (primera) {
+                  <th scope="rowgroup" rowspan="2">{{ entidad.nombre }}</th>
+                }
+                <th scope="row" class="tenue">{{ origen.origen }}</th>
+                @for (valor of origen.valores; track $index) {
+                  <td class="cifra">{{ valor }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        }
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" aria-labelledby="t-limites">
+  <h2 id="t-limites">Qué tener en cuenta</h2>
+  <ul class="cuerpo">
+    <li>
+      Estar por encima o por debajo de la media describe una diferencia. No dice por sí solo si una
+      entidad está bien o mal.
+    </li>
+    <li>
+      Las cifras son las que cada entidad reporta a la SEPS, que puede corregirlas más adelante.
+    </li>
+    <li>Esta web no es un sitio oficial de la SEPS ni una recomendación financiera.</li>
+  </ul>
+</section>

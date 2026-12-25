@@ -1,0 +1,76 @@
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.375rem 1.25rem 1.125rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  transition: border-color 150ms;
+}
+:host(:hover) {
+  border-color: var(--borde);
+}
+/* Toda la tarjeta lleva a la ficha. */
+a {
+  text-decoration: none;
+}
+a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radio);
+}
+a:focus-visible {
+  outline: none;
+}
+a:focus-visible::after {
+  outline: 2px solid var(--propia);
+  outline-offset: 3px;
+}
+:host(:hover) a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+p {
+  margin-block: 0.3rem 1.125rem;
+  color: var(--tenue);
+  font-size: 0.9375rem;
+}
+/* Los indicadores quedan a la misma altura en todas las tarjetas. */
+table {
+  --fila: 1.875rem;
+  margin-top: auto;
+  table-layout: fixed;
+  font-size: 0.875rem;
+  line-height: var(--fila);
+}
+th,
+td {
+  padding: 0;
+}
+th:first-child {
+  width: 5.125rem;
+  color: var(--tenue);
+}
+th:nth-child(2) {
+  width: 4.25rem;
+}
+.lugar {
+  padding-left: 1.125rem;
+}
+/* Las rayas de cada fila se tocan y forman una sola. */
+.pista {
+  position: relative;
+  forced-color-adjust: none;
+  display: block;
+  height: var(--fila);
+  margin-right: 0.3rem;
+  background: linear-gradient(var(--media), var(--media)) center / 2px 100% no-repeat;
+}
+.pista .punto {
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+  box-shadow: 0 0 0 2px var(--superficie);
+}

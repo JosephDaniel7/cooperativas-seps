@@ -1,0 +1,38 @@
+<a
+  class="saltar"
+  [routerLink]="[]"
+  fragment="contenido"
+  queryParamsHandling="preserve"
+  (click)="contenido.focus()"
+  >Ir al contenido</a
+>
+
+<header>
+  <div class="ancho">
+    <a class="nombre" routerLink="/">Cooperativas en cifras</a>
+    <nav aria-label="Principal">
+      <a routerLink="/metodo" routerLinkActive="actual" ariaCurrentWhenActive="page">Método</a>
+    </nav>
+    <app-tema />
+  </div>
+</header>
+
+<main #contenido id="contenido" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer>
+  <div class="ancho">
+    <p>
+      Fuente:
+      <a href="https://estadisticas.seps.gob.ec/index.php/estadisticas-sfps/"
+        >Superintendencia de Economía Popular y Solidaria (SEPS)</a
+      >{{ alCorte() && ', datos' + alCorte() }}.
+    </p>
+    <p>Esta web no es un sitio oficial de la SEPS y no califica a ninguna entidad.</p>
+    <p class="autor">
+      Hecho por <span translate="no">Joseph Ríos</span>.
+      <a href="https://github.com/JosephDaniel7/cooperativas-seps">Código en GitHub</a>
+    </p>
+  </div>
+</footer>

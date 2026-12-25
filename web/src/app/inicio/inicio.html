@@ -1,0 +1,47 @@
+<section class="portada ancho" aria-labelledby="t-inicio">
+  <h1 id="t-inicio">Compara una cooperativa con la media de su segmento</h1>
+  <p class="entradilla">
+    Cinco indicadores de {{ cooperativas() }} cooperativas y {{ mutualistas() }} mutualistas de
+    Ecuador, con datos públicos de la SEPS{{ alCorte() }}.
+  </p>
+  <app-buscador [entidades]="resumen().entidades" />
+</section>
+
+<section class="ancho" aria-labelledby="t-loja">
+  <h2 id="t-loja">Cuatro de Loja</h2>
+  <p class="clave tenue">
+    El punto <i class="punto"></i> es la cooperativa; la raya <i class="raya"></i> es la media de su
+    segmento.
+  </p>
+  <ul class="tarjetas">
+    @for (tarjeta of tarjetas(); track tarjeta.entidad.id) {
+      <li>
+        <app-tarjeta
+          [entidad]="tarjeta.entidad"
+          [segmento]="tarjeta.segmento"
+          [alcances]="tarjeta.alcances"
+        />
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="ancho" aria-labelledby="t-todas">
+  <h2 id="t-todas">Todas las entidades</h2>
+  <p class="clave tenue">
+    La SEPS las agrupa por el tamaño de su activo. El segmento 1 reúne a las más grandes.
+  </p>
+  <nav class="segmentos" aria-label="Segmentos">
+    @for (uno of resumen().segmentos; track uno.id) {
+      <a
+        [routerLink]="[]"
+        [queryParams]="{ segmento: uno.id === '1' ? null : uno.id.toLowerCase() }"
+        [attr.aria-current]="uno.id === elegido().id ? 'true' : null"
+        scroll="manual"
+        replaceUrl
+        >{{ uno.nombre }} <span>{{ uno.entidades }}</span></a
+      >
+    }
+  </nav>
+  <app-tabla [segmento]="elegido()" [entidades]="filas()" />
+</section>
