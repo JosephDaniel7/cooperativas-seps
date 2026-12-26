@@ -56,8 +56,8 @@ flowchart LR
   contraste -- "sí" --> web["Web estática en Angular"]
   contraste -- "no" --> alto["Se detiene"]
   %% Hueco para que los controles de GitHub no tapen la última casilla.
-  web ~~~ hueco[" "]
-  style hueco fill:none,stroke:none
+  web ~~~ hueco["espacio en blanco"]
+  style hueco fill:none,stroke:none,color:transparent
 ```
 
 | Carpeta | Contenido |
