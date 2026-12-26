@@ -14,8 +14,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.ref }}
       - uses: astral-sh/setup-uv@v10.4.2
       - name: Arrancar PostgreSQL
         run: docker compose up --detach --wait base
@@ -36,9 +34,6 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v7
-        with:
-          # La última versión de la rama: puede incluir los datos que se acaban de actualizar.
-          ref: ${{ github.ref }}
       - uses: actions/setup-node@v7
         with:
           node-version: 26

@@ -22,13 +22,15 @@ Queda en <http://localhost:4200>.
 
 ## Actualizar los datos
 
-Necesitas Docker.
+Necesitas Docker y una conexión desde Ecuador: el portal de datos de la SEPS no responde desde otros países, tampoco desde los servidores de GitHub.
 
 ```bash
 docker compose run --rm --build carga
 ```
 
 En unos dos minutos, según la conexión, arranca PostgreSQL, descarga los archivos de la SEPS (unos 130 MB), valida y carga 11 millones de filas, compara los indicadores con el boletín oficial y escribe los archivos que lee la web. Si algo no coincide, se detiene y la web queda como estaba.
+
+Para publicar los datos nuevos, `./actualizar.sh` hace ese mismo paso, guarda los cambios en un commit y los sube. GitHub pasa las pruebas y, si van bien, publica la web.
 
 La base queda disponible para consultarla:
 
@@ -61,7 +63,8 @@ flowchart LR
 | `sql/` | Tablas, cuentas de cada indicador y vistas que los calculan |
 | `web/` | Web en Angular, generada como páginas estáticas: no necesita servidor |
 | `docs/contraste.md` | Comparación del último corte con el boletín oficial |
-| `.github/workflows/` | Pruebas, actualización mensual y publicación |
+| `actualizar.sh` | Actualización de los datos, de la descarga a la publicación |
+| `.github/workflows/` | Pruebas y publicación |
 
 ### Qué se valida
 
