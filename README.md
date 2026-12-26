@@ -55,6 +55,9 @@ flowchart LR
   vistas --> contraste{"¿Coinciden con<br>el boletín oficial?"}
   contraste -- "sí" --> web["Web estática en Angular"]
   contraste -- "no" --> alto["Se detiene"]
+  %% Hueco para que los controles de GitHub no tapen la última casilla.
+  web ~~~ hueco[" "]
+  style hueco fill:none,stroke:none
 ```
 
 | Carpeta | Contenido |
